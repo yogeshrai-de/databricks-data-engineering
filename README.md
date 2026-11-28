@@ -1,9 +1,9 @@
 
 # Databricks Data Engineering
 
-A hands-on collection of data engineering projects built using Databricks, PySpark, SQL, and Delta Lake.
+A collection of hands-on data engineering implementations using Databricks, Apache Spark and Delta Lake.
 
-This repository documents my practical journey of designing, building, and understanding modern data pipelines, from basic batch ingestion to incremental processing, real-time streaming, and workflow orchestration.
+This repository explores practical approaches to data ingestion, transformation, storage and processing through reproducible data pipelines built in Databricks Free Edition.
 
 ## Tech Stack
 
@@ -12,73 +12,77 @@ This repository documents my practical journey of designing, building, and under
 ![Databricks](https://img.shields.io/badge/Databricks-FF3621?logo=databricks&logoColor=white)
 ![Delta Lake](https://img.shields.io/badge/Delta_Lake-003366)
 ![SQL](https://img.shields.io/badge/SQL-4479A1)
-![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
 
-## Objectives
-
-- Build batch and streaming data pipelines.
-- Implement Medallion Architecture.
-- Explore different data ingestion connectors.
-- Understand incremental data processing.
-- Implement data quality and validation.
-- Learn pipeline orchestration and monitoring.
-- Apply Spark performance optimization techniques.
-
-## Architecture
+## Pipeline Architecture
 
 ```mermaid
 flowchart LR
-    A[Data Sources] --> B[Landing Zone]
-    B --> C[Bronze Layer]
-    C --> D[Silver Layer]
-    D --> E[Gold Layer]
+    A[Source Systems] --> B[Landing Zone]
+    B --> C[Bronze]
+    C --> D[Silver]
+    D --> E[Gold]
     E --> F[Analytics]
 ```
 
-## Projects
+The pipelines follow Medallion Architecture, separating raw data ingestion, data transformation and business-level aggregations.
 
-| No. | Project | Key Concepts |
-|---|---|---|
-| 01 | [CSV Batch Pipeline](./01-csv-batch-pipeline) | Batch ingestion, Delta Lake, Medallion Architecture |
-| 02 | [JSON and Parquet Pipeline](./02-json-parquet-pipeline) | Nested JSON, schema definition, joins, Parquet |
-| 03 | REST API Ingestion | HTTP requests, pagination, API ingestion |
-| 04 | Database Ingestion | PostgreSQL, JDBC, full load |
-| 05 | Incremental Database Pipeline | Watermarks, MERGE, upserts |
-| 06 | COPY INTO Pipeline | Incremental file ingestion |
-| 07 | Auto Loader Pipeline | Schema evolution, checkpoints |
-| 08 | Structured Streaming | Streaming ingestion |
-| 09 | Kafka Pipeline | Event-driven ingestion |
-| 10 | Streaming Aggregations | Event time, windows, watermarks |
-| 11 | Delta Change Data Feed | Change propagation |
-| 12 | Data Quality Pipeline | Validation, quarantine |
-| 13 | Lakeflow Declarative Pipelines | Streaming tables, expectations |
-| 14 | Workflow Orchestration | Jobs, scheduling, retries |
-| 15 | End-to-End Data Pipeline | Multi-source integration |
+## Project Implementations
+
+### 01. CSV Batch Ingestion
+
+A batch processing pipeline that ingests e-commerce transaction data from CSV files into Delta Lake and generates product-level revenue metrics.
+
+**Technical implementation:**
+
+- File-based ingestion using Unity Catalog Volumes
+- Bronze, Silver and Gold Delta tables
+- Data validation and deduplication
+- Ingestion metadata tracking
+- Business-level aggregations
+
+[Explore implementation](./01-csv-batch-pipeline)
+
+---
+
+### 02. JSON and Parquet Ingestion
+
+A multi-source batch pipeline that integrates nested JSON customer records with Parquet transaction data to generate customer and geographical revenue insights.
+
+**Technical implementation:**
+
+- Explicit schema definition
+- Nested JSON flattening
+- Struct and array transformations
+- Multi-source data integration
+- Parquet predicate and projection pushdown
+- Data reconciliation
+
+[Explore implementation](./02-json-parquet-pipeline)
+
+## Engineering Concepts
+
+| Domain | Implementation |
+|---|---|
+| Data Ingestion | CSV, JSON, Parquet |
+| Data Processing | PySpark, Spark SQL |
+| Storage | Delta Lake, Unity Catalog Volumes |
+| Architecture | Medallion Architecture |
+| Data Quality | Validation, filtering, deduplication |
+| Data Integration | Multi-source joins and enrichment |
+| Query Optimization | Predicate and projection pushdown |
 
 ## Development Environment
 
 - Databricks Free Edition
 - Serverless Compute
 - Unity Catalog
-- PySpark and Spark SQL
+- Apache Spark
 - Delta Lake
 
-## Repository Structure
+## Reproducibility
 
-Each project contains:
+Each project includes its implementation notebook, architecture, source data generation, transformation logic and expected results.
 
-- Project documentation
-- Databricks notebook
-- Sample input data, where applicable
-- Pipeline architecture
-- Results and validation
+The notebooks can be imported and executed within a Databricks workspace.
 
-## Learning Approach
-
-Each project focuses on implementing a specific data engineering concept through practical scenarios, followed by testing, validation, and documentation.
-
-This repository is continuously updated as I explore new data engineering concepts and build additional pipelines.
-
-## Note
-
-All projects use synthetic or publicly available datasets for educational purposes.
+All datasets used in this repository are synthetic or publicly available.
