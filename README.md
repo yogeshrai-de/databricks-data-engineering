@@ -59,6 +59,25 @@ A multi-source batch pipeline that integrates nested JSON customer records with 
 
 [Explore implementation](./02-json-parquet-pipeline)
 
+
+### 03. REST API Data Ingestion
+
+An external API ingestion pipeline implementing
+paginated data extraction, retry handling,
+raw response persistence and inventory analytics.
+
+**Technical implementation:**
+
+- REST API integration using Python Requests
+- Offset-based pagination
+- HTTP error handling and retries
+- Run-based raw data storage
+- JSON array processing
+- Inventory analytics and data reconciliation
+
+[Explore implementation](./03-rest-api-pipeline)
+
+
 ## Engineering Concepts
 
 | Domain | Implementation |
